@@ -1,27 +1,30 @@
-<img src="assets/flappydragon_thumb.png" align="right" width="250">
+# MiniPay Mini App (FataCaster + Base)
 
-# [Flappy Dragon](http://flappydragon.attim.in/)
+This repository hosts a lightweight MiniPay experience that can be embedded inside **FataCaster**, exposed through the **Base** app surface, and shared as a standalone web mini app. It reuses parts of the original Flappy Dragon project but focuses on demonstrating wallet-connected UX flows across the three surfaces.
 
-Remake of the popular Flappy Bird game with Castle Towers and a flying Dragon.
+## Overview
+- MiniPay surface: optimized for low-latency in-wallet rendering.
+- FataCaster surface: shares the same core UI while exposing caster-specific actions.
+- Base app surface: full-featured experience with debugging helpers and developer tooling.
 
-Enjoy.
+## Tech Stack
+- React + Next.js UI
+- TailwindCSS styling
+- Vercel/Netlify friendly build pipeline
+- MiniPay + Base SDK bridges (see `lib/` for integration helpers)
 
-Play Original [FlappyDragon](https://flappydragon.attim.in/)
-Play Easy Mode [**click**](https://flappydragon.attim.in/?easy)
-Play Nopipes Mode [**click**](https://flappydragon.attim.in/?nopipes)
+## Getting Started
+1. Install dependencies  
+   `npm install`
+2. Start the local dev server  
+   `npm run dev`
+3. Copy `.env.example` to `.env.local` and add SDK keys for MiniPay, FataCaster, and Base.
 
-Press 'p' to pause and resume :)
+## Deployment
+- **MiniPay**: deploy the `/miniapp` build to the MiniPay sandbox dashboard.
+- **FataCaster**: register the hosted URL inside the caster dashboard with the correct callback URLs.
+- **Base**: deploy the `/base` build to a static host and register it with the Base developer portal.
 
-
-### Credits
-The heavy redesign that has gone in the game is on the assets.
-
-A large part of the assets have been drawn by me. And a few taken from opensource art. and then modified for the theme.
-
-Original Land - [Quantiset](https://opengameart.org/users/quantiset) <br/>
-Background - [PWL](https://opengameart.org/users/pwl)
-Original Dragon - [ZaPaper](https://opengameart.org/users/zapaper) <br/>
-Original Game concept by Dong Nyugen. <br/>
-Code based on [nebez's floppybird](https://github.com/nebez/floppybird) <br/>
-
-All 3 assets which are modified are under CC. If any issue with copyright. Please open an issue.
+## Credits
+- Original Flappy Dragon artwork and gameplay by the upstream project (`assets/`).
+- Modifications and MiniPay/FataCaster/Base integrations by this repo’s contributors.
